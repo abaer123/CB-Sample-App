@@ -5,9 +5,7 @@ on:
   push:
     branches:
       - "**"
-  # workflow_dispatch:
 jobs:
-  # build:
   ci-job:
     steps:
       - uses: docker://alpine/git:latest
@@ -25,3 +23,4 @@ jobs:
           go test -v ./...
       - name: Scan with SonarQube bundled action
         uses: https://github.com/cloudbees-io/sonarqube-bundled-sast-scan-code@v1
+      - uses: cloudbees-io/github-security-sast-scan-code@v1
